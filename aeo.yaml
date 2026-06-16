@@ -2,185 +2,215 @@
 ## - Add flag for normalized or dollar year
 
 2005:
+  read:
+    usecols: 'A:Y'
+    skiprows: 5
+    index_col: 0
   gas:
-    read:
-      usecols: 'A:Y'
-      skiprows: 5
-      index_col: 0
     userow: Average Lower 48 Wellhead Price 9/
     dollaryear: 2003
   demand:
-    read:
-      usecols: 'A:Y'
-      skiprows: 5
-      index_col: 0
     userow: Total Consumption
 2006:
+  read:
+    usecols: 'A:AC'
+    skiprows: 10
+    index_col: 0
   gas:
-    read:
-      usecols: 'A:AC'
-      skiprows: 10
-      index_col: 0
     userow: Average Lower 48 Wellhead Price 9/
     dollaryear: 2004
+  demand:
+    userow: Total Consumption
 ## ^ Shouldn't combine these with below since above uses average lower 48
 ## and below uses Henry Hub
 2007:
+  read:
+    usecols: 'A:AB'
+    skiprows: 9
+    index_col: 0
   gas:
-    read:
-      usecols: 'A:AB'
-      skiprows: 9
-      index_col: 0
     userow: Henry Hub Spot Price
     dollaryear: 2005
+  demand:
+    userow: Total Electricity Use
 2008:
+  read:
+    usecols: 'A:AA'
+    skiprows: 9
+    index_col: 0
   gas:
-    read:
-      usecols: 'A:AA'
-      skiprows: 9
-      index_col: 0
     userow: Henry Hub Spot Price
     dollaryear: 2006
+  demand:
+    userow: Total Electricity Use
 2009:
+  read:
+    usecols: 'A:Z'
+    skiprows: 9
+    index_col: 0
   gas:
-    read:
-      usecols: 'A:Z'
-      skiprows: 9
-      index_col: 0
     userow: Henry Hub Spot Price
     dollaryear: 2007
     keeprow: 0
+  demand:
+    userow: Total Electricity Use
 2010:
+  read:
+    usecols: 'A,C:AE'
+    skiprows: 15
+    index_col: 0
   gas:
-    read:
-      usecols: 'A,C:AE'
-      skiprows: 15
-      index_col: 0
     userow: NGS000:ia_HenryHub
     dollaryear: 2008
+  demand:
+    userow: ESD000:ia_TotalConsumpt
 2011:
+  read:
+    usecols: 'A,C:AD'
+    skiprows: 13
+    index_col: 0
   gas:
-    read:
-      usecols: 'A,C:AD'
-      skiprows: 13
-      index_col: 0
     userow: NGS000:ia_HenryHub
     dollaryear: 2009
+  demand:
+    userow: ESD000:ia_TotalConsumpt
 2012:
+  read:
+    usecols: 'A,C:AC'
+    skiprows: 13
+    index_col: 0
   gas:
-    read:
-      usecols: 'A,C:AC'
-      skiprows: 13
-      index_col: 0
     userow: NGS000:ia_HenryHub
     dollaryear: 2010
+  demand:
+    userow: ESD000:ia_TotalConsumpt
 2013:
+  read:
+    usecols: 'A,C:AG'
+    skiprows: 13
+    index_col: 0
   gas:
-    read:
-      usecols: 'A,C:AG'
-      skiprows: 13
-      index_col: 0
     userow: NGS000:ia_HenryHub
     dollaryear: 2011
+  demand:
+    userow: ESD000:ia_TotalConsumpt
 2014:
+  read:
+    usecols: 'A:AE'
+    skiprows: 13
+    index_col: 0
   gas:
-    read:
-      usecols: 'A:AE'
-      skiprows: 13
-      index_col: 0
     userow: (2012 dollars per million Btu)
     dollaryear: 2012
+  demand:
+    userow: Total Electricity Use
 2015:
+  read:
+    usecols: 'A,C:AE'
+    skiprows: 12
+    index_col: 0
   gas:
-    read:
-      usecols: 'A,C:AE'
-      skiprows: 12
-      index_col: 0
     userow: NGS000:ia_HenryHub
     dollaryear: 2013
+  demand:
+    userow: ESD000:ia_TotalConsumpt
 2016:
+  read:
+    usecols: 'A,C:AC'
+    skiprows: 12
+    index_col: 0
   gas:
-    read:
-      usecols: 'A,C:AC'
-      skiprows: 12
-      index_col: 0
     userow: NGS000:ia_HenryHub
     dollaryear: 2015
+  demand:
+    userow: ESD000:ia_TotalConsumpt
 2017:
+  read:
+    usecols: 'A,C:AL'
+    skiprows: 12
+    index_col: 0
   gas:
-    read:
-      usecols: 'A,C:AL'
-      skiprows: 12
-      index_col: 0
     userow: NGS000:ia_HenryHub
     dollaryear: 2016
+  demand:
+    userow: ESD000:ia_TotalConsumpt
 2018:
+  read:
+    usecols: 'A,C:AK'
+    skiprows: 12
+    index_col: 0
   gas:
-    read:
-      usecols: 'A,C:AK'
-      skiprows: 12
-      index_col: 0
     userow: NGS000:ia_HenryHub
     dollaryear: 2017
+  demand:
+    userow: ESD000:ia_TotalConsumpt
 2019:
+  read:
+    usecols: 'A,C:AJ'
+    skiprows: 12
+    index_col: 0
   gas:
-    read:
-      usecols: 'A,C:AJ'
-      skiprows: 12
-      index_col: 0
     userow: NGS000:ia_HenryHub
     dollaryear: 2018
+  demand:
+    userow: ESD000:ia_TotalConsumpt
 2020:
+  read:
+    usecols: 'A,C:AH'
+    skiprows: 12
+    index_col: 0
   gas:
-    read:
-      usecols: 'A,C:AH'
-      skiprows: 12
-      index_col: 0
     userow: NGS000:ia_HenryHub
     dollaryear: 2019
+  demand:
+    userow: ESD000:ia_TotalConsumpt
 2021:
+  read:
+    usecols: 'A,C:AG'
+    skiprows: 12
+    index_col: 0
   gas:
-    read:
-      usecols: 'A,C:AG'
-      skiprows: 12
-      index_col: 0
     userow: NGS000:ia_HenryHub
     dollaryear: 2020
+  demand:
+    userow: ESD000:ia_TotalConsumpt
 2022:
+  read:
+    usecols: 'A,C:AF'
+    skiprows: 12
+    index_col: 0
   gas:
-    read:
-      usecols: 'A,C:AF'
-      skiprows: 12
-      index_col: 0
     userow: NGS000:ia_HenryHub
     dollaryear: 2021
+  demand:
+    userow: ESD000:ia_TotalConsumpt
 2023:
+  read:
+    usecols: 'A,C:AE'
+    skiprows: 12
+    index_col: 0
   gas:
-    read:
-      usecols: 'A,C:AE'
-      skiprows: 12
-      index_col: 0
     userow: NGS000:ia_HenryHub
     dollaryear: 2022
+  demand:
+    userow: ESD000:ia_TotalConsumpt
 2025:
+  read:
+    usecols: 'A,C:AC'
+    skiprows: 9
+    index_col: 0
   gas:
-    read:
-      usecols: 'A,C:AC'
-      skiprows: 9
-      index_col: 0
     userow: NGS000:ia_HenryHub
     dollaryear: 2024
+  demand:
+    userow: ESD000:ia_TotalConsumpt
 2026:
+  read:
+    usecols: 'A,C:AB'
+    skiprows: 9
+    index_col: 0
   gas:
-    read:
-      usecols: 'A,C:AB'
-      skiprows: 9
-      index_col: 0
     userow: NGS000:ia_HenryHub
     dollaryear: 2025
   demand:
-    read:
-      usecols: 'A,C:AB'
-      skiprows: 9
-      index_col: 0
     userow: ESD000:ia_TotalConsumpt

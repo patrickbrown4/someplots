@@ -4,7 +4,7 @@ import pandas as pd
 from pathlib import Path
 import matplotlib as mpl
 import matplotlib.pyplot as plt
-sys.path.append(str(Path('~/github/ReEDS')))
+sys.path.append(str(Path('~/github/ReEDS').expanduser()))
 import reeds
 # import input_plots
 reeds.plots.plotparams()
