@@ -1,0 +1,166 @@
+"""
+Sources
+- https://www.eia.gov/outlooks/aeo/archive.php
+"""
+
+#%% Imports
+import sys
+import yaml
+import pandas as pd
+from pathlib import Path
+import matplotlib as mpl
+import matplotlib.pyplot as plt
+from matplotlib import patheffects as pe
+sys.path.append(str(Path('~/github/ReEDS')))
+import reeds
+reeds.plots.plotparams()
+
+#%% Fixed inputs
+projpath = Path('~/Projects/Uncertainty').expanduser()
+datapath = Path('~/Projects/Data').expanduser()
+dollaryear = 2025
+inflatable = reeds.io.get_inflatable()
+years = list(range(2004,2027))
+years.remove(2024)
+
+#%% Get data
+urls = [
+    'https://www.eia.gov/outlooks/archive/aeo07/aeoref_tab.html',
+    'https://www.eia.gov/outlooks/archive/aeo25/tables_ref.php',
+    'https://www.eia.gov/outlooks/aeo/tables_ref.php'
+]
+year = 2007
+fpath = Path(datapath, f'EIA/AEO/{year}')
+fpath.mkdir(parents=True, exist_ok=True)
+url = f'https://www.eia.gov/outlooks/archive/aeo{str(year)[-2:]}/excel/aeotab_8.xls'
+reeds.remote.download(url, fpath)
+
+#%%### Demand
+# #%% PUDL
+# fpath = Path(datapath, 'PUDL', 'core_eiaaeo__yearly_projected_electric_sales.parquet')
+# url = 's3://pudl.catalyst.coop/nightly/core_eiaaeo__yearly_projected_electric_sales.parquet'
+# df = pd.read_parquet(fpath)
+
+#%% AEO
+configfile = Path('aeo.yaml')
+with open(configfile, 'r') as f:
+    config = yaml.safe_load(f)
+
+fnames = [
+    'aeotab_8.xls',
+    'aeotab8.xls',
+    'aeotab_8.xlsx',
+    'aeotab8.xlsx',
+]
+
+dictdemand = {}
+# for year in [y for y in years if y >= 2005]:
+# for year in [y for y in years if y >= 2007]:
+for year in [2005,2026]:
+    for fname in fnames:
+        fpath = Path(datapath, 'EIA', 'AEO', str(year), fname)
+        if fpath.is_file():
+            break
+    _config = config.get(year,{}).get('demand',{})
+    df = pd.read_excel(fpath, **_config.get('read',{})).dropna()
+    df = df.loc[_config['userow']].astype(float)
+    if 'keeprow' in _config:
+        df = df.iloc[_config['keeprow']]
+    df.index = df.index.astype(int)
+    dictdemand[year] = df
+
+dfdemand = pd.concat(dictdemand, axis=1)
+
+#%% Plot it
+plt.close()
+f,ax = plt.subplots()
+dfdemand.plot(ax=ax)
+ax.set_ylim(0)
+reeds.plots.despine(ax)
+plt.show()
+
+
+#%%### Gas price
+#%% Actual
+fpath = Path(projpath, 'data', 'RNGWHHDa.xls')
+dfgas = pd.read_excel(
+    fpath,
+    sheet_name='Data 1',
+    skiprows=2,
+    index_col='Date',
+    parse_dates=True,
+).rename(columns={'Henry Hub Natural Gas Spot Price (Dollars per Million Btu)':'nominal'})
+dfgas['year'] = dfgas.index.year
+dfgas['inflator'] = dfgas.year.map(lambda x: 1 / inflatable[dollaryear][x])
+costcol = 'USDperMMBtu'
+dfgas[costcol] = dfgas['nominal'] * dfgas['inflator']
+
+
+#%% Just central
+configfile = Path('aeo.yaml')
+with open(configfile, 'r') as f:
+    config = yaml.safe_load(f)
+
+fnames = [
+    'aeotab_13.xls',
+    'aeotab13.xls',
+    'aeotab_13.xlsx',
+    'aeotab13.xlsx',
+]
+
+dictgasprice = {}
+for year in [y for y in years if y >= 2005]:
+# for year in [y for y in years if y >= 2007]:
+# for year in [2026]:
+    for fname in fnames:
+        fpath = Path(datapath, 'EIA', 'AEO', str(year), fname)
+        if fpath.is_file():
+            break
+    _config = config.get(year,{}).get('gas',{})
+    df = pd.read_excel(fpath, **_config.get('read',{})).dropna()
+    df.index = df.index.str.strip()
+    df = (
+        df.loc[_config['userow']].astype(float)
+        * inflatable[_config['dollaryear'],dollaryear]
+    )
+    if 'keeprow' in _config:
+        df = df.iloc[_config['keeprow']]
+    df.index = df.index.astype(int)
+    dictgasprice[year] = df
+
+# df.index.unique()
+# dictgasprice[year].plot()
+# df
+
+#%% Plot it
+dfgasprice = pd.concat(dictgasprice, axis=1)
+plotyears = dfgasprice.columns
+colors = reeds.plots.rainbowmapper(plotyears)
+plt.close()
+f,ax = plt.subplots()
+for year in plotyears:
+    df = dfgasprice[year].dropna()
+    ax.plot(df.index, df.values, color=colors[year], label=year)
+    ## Label final year
+    x = df.index[-1]
+    y = df.values[-1]
+    ax.annotate(
+        year, (x, y), xytext=(3,0), textcoords='offset points',
+        ha='left', va='center', color=colors[year], annotation_clip=False,
+    )
+## Historical
+ax.plot(
+    dfgas['year'], dfgas['USDperMMBtu'], c='k', ls='--', lw=1.7, zorder=1e6,
+    path_effects=[pe.withStroke(linewidth=3.0, foreground='w', alpha=1)],
+)
+## Formatting
+ax.set_ylim(0)
+# ax.set_xlim(plotyears[0])
+ax.set_ylabel('Gas price [$/MMBtu]')
+ax.yaxis.set_minor_locator(mpl.ticker.MultipleLocator(1))
+reeds.plots.despine(ax)
+plt.show()
+
+
+
+#%%### ATB technology costs
