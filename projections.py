@@ -23,17 +23,17 @@ inflatable = reeds.io.get_inflatable()
 years = list(range(2005,2027))
 years.remove(2024)
 
-#%% Get data
-urls = [
-    'https://www.eia.gov/outlooks/archive/aeo07/aeoref_tab.html',
-    'https://www.eia.gov/outlooks/archive/aeo25/tables_ref.php',
-    'https://www.eia.gov/outlooks/aeo/tables_ref.php'
-]
-year = 2007
-fpath = Path(datapath, f'EIA/AEO/{year}')
-fpath.mkdir(parents=True, exist_ok=True)
-url = f'https://www.eia.gov/outlooks/archive/aeo{str(year)[-2:]}/excel/aeotab_8.xls'
-reeds.remote.download(url, fpath)
+# #%% Get data
+# urls = [
+#     'https://www.eia.gov/outlooks/archive/aeo07/aeoref_tab.html',
+#     'https://www.eia.gov/outlooks/archive/aeo25/tables_ref.php',
+#     'https://www.eia.gov/outlooks/aeo/tables_ref.php'
+# ]
+# year = 2007
+# fpath = Path(datapath, f'EIA/AEO/{year}')
+# fpath.mkdir(parents=True, exist_ok=True)
+# url = f'https://www.eia.gov/outlooks/archive/aeo{str(year)[-2:]}/excel/aeotab_8.xls'
+# reeds.remote.download(url, fpath)
 
 #%%### Demand
 # #%% PUDL
@@ -102,8 +102,11 @@ for year in plotyears:
     )
 ## Historical
 ax.plot(
-    demand_historical.index, demand_historical.values, c='k', ls='--', lw=1.7, zorder=1e6,
-    path_effects=[pe.withStroke(linewidth=3.0, foreground='w', alpha=1)],
+    demand_historical.index, demand_historical.values, zorder=1e6,
+    # lw=0, marker='o', markerfacecolor='k', markeredgecolor='w', markersize=4,
+    lw=0, marker='o', markerfacecolor='w', markeredgecolor='k', markersize=4,
+    # c='k', ls='--', lw=1.7, zorder=1e6,
+    # path_effects=[pe.withStroke(linewidth=3.0, foreground='w', alpha=1)],
 )
 ## Formatting
 ax.set_ylim(0)
@@ -186,7 +189,9 @@ for year in plotyears:
     )
 ## Historical
 ax.plot(
-    dfgas['year'], dfgas['USDperMMBtu'], c='k', ls='--', lw=1.7, zorder=1e6,
+    dfgas['year'], dfgas['USDperMMBtu'], zorder=1e6,
+    marker='o', markerfacecolor='k', markeredgecolor='none', markersize=5,
+    c='k', ls=':', lw=1.5,
     path_effects=[pe.withStroke(linewidth=3.0, foreground='w', alpha=1)],
 )
 ## Formatting
@@ -194,6 +199,7 @@ ax.set_ylim(0)
 # ax.set_xlim(plotyears[0])
 ax.set_ylabel('Gas price [$/MMBtu]')
 ax.yaxis.set_minor_locator(mpl.ticker.MultipleLocator(1))
+ax.xaxis.set_minor_locator(mpl.ticker.MultipleLocator(5))
 reeds.plots.despine(ax)
 plt.show()
 
