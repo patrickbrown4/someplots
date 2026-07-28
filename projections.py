@@ -206,3 +206,22 @@ plt.show()
 
 
 #%%### ATB technology costs
+def get_atb(year=2018, tech='pv', datum='capex'):
+    """Load ATB data"""
+    #%%
+    configfile = Path('atb.yaml')
+    with open(configfile, 'r') as f:
+        config_all = yaml.safe_load(f)
+    config = config_all[year]
+
+    fpath = Path(datapath, 'NREL', 'ATB', str(year), config['filename'])
+    dfin = pd.read_excel(
+        fpath,
+        sheet_name=config['sheet_name'][tech],
+        skiprows=config['skiprows'][tech][datum],
+        usecols=config['usecols'],
+        nrows=config['nrows'][tech],
+        index_col=0,
+    )
+    dfin.columns = range(config['startyear'], 2051)
+    dfin

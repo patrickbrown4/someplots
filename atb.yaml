@@ -1,0 +1,88 @@
+2015:
+  filename: 2015-ATB-data.xlsm
+  sheet_name:
+    pv: Solar - PV
+    wind: Land-Based Wind
+    wind-offshore: Offshore Wind
+  usecols: 'K:AV'
+  startyear: 2014
+  skiprows:
+    pv:
+      capex: 92
+      occ: 112
+    wind:
+      capex: 131
+      occ: 163
+    wind-offshore:
+      capex: 238
+      occ: 300
+  nrows:
+    pv: 3
+    wind: 15
+    wind-offshore: 30
+2016:
+  filename: 2016-ATB-data.xlsm
+  sheet_name:
+    pv: Solar - Utility PV
+    wind: Land-Based Wind
+    wind-offshore: Offshore Wind
+  usecols: 'K:AV'
+  startyear: 2014
+  skiprows:
+    pv:
+      capex: 94
+      occ: 116
+    wind:
+      capex: 227
+      occ: 291
+    wind-offshore:
+      capex: 239
+      occ: 303
+  nrows:
+    pv: 3
+    wind: 30
+    wind-offshore: 30
+2017:
+  filename: 2017-ATB-data.xlsm
+  sheet_name:
+    pv: Solar - Utility PV
+    wind: Land-Based Wind
+    wind-offshore: Offshore Wind
+  usecols: 'K:AU'
+  startyear: 2015
+  skiprows:
+    pv:
+      capex: 94
+      occ: 116
+    wind:
+      capex: 227
+      occ: 291
+    wind-offshore:
+      capex: 339
+      occ: 433
+  nrows:
+    pv: 9
+    wind: 30
+    wind-offshore: 45
+2018:
+  filename: 2018-ATB-data-interim-geo.xlsm
+  sheet_name:
+    pv: Solar - Utility PV
+    wind: Land-Based Wind
+    wind-offshore: Offshore Wind
+  usecols: 'K:AT'
+  startyear: 2016
+  skiprows:
+    pv:
+      capex: 131
+      occ: 165
+    wind:
+      capex: 227
+      occ: 291
+    wind-offshore:
+      capex: 339
+      occ: 433
+  nrows:
+    pv: 15
+    wind: 30
+    wind-offshore: 45
