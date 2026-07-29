@@ -283,8 +283,9 @@ def get_lbnl_capex(tech='pv', inflatable=None, dollaryear=2025):
 plotyears = range(2015,2025)
 xstart = {'pv': 2015, 'wind': 2013}
 datum = 'capex'
-nicelabels = {'pv':'PV', 'wind':'Wind'}
+nicelabels = {'pv':'PV', 'wind':'Wind', 'capex':'capex cost'}
 figyscale = {'pv': 1, 'wind':1}
+units = '[\$/kW' + r'$\bf{_{AC}}$' + ']'
 for tech in ['pv', 'wind']:
     dictatb = {}
     for year in plotyears:
@@ -319,11 +320,10 @@ for tech in ['pv', 'wind']:
     ## Formatting
     ax.set_ylim(0)
     # ax.set_xlim(plotyears[0])
-    ax.set_ylabel(f'{nicelabels.get(tech,tech)} {datum} [$/kW]')
+    ax.set_ylabel(f'{nicelabels.get(tech,tech)} {nicelabels.get(datum,datum)} ' + units)
     ax.yaxis.set_major_locator(mpl.ticker.MultipleLocator(500))
     ax.yaxis.set_minor_locator(mpl.ticker.MultipleLocator(100))
     ax.xaxis.set_minor_locator(mpl.ticker.MultipleLocator(5))
     reeds.plots.despine(ax)
     plt.savefig(Path(figpath, f'atb-{tech}.png'))
     plt.show()
-    print(ax.get_ylim())
